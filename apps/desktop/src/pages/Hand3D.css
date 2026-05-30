@@ -1,0 +1,117 @@
+.hand3d-page {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.hand3d-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hand3d-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hand3d-info {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hand3d-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hand3d-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hand3d-value {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand3d-value.connected {
+  color: var(--success);
+}
+
+.hand3d-value.idle {
+  color: var(--text-secondary);
+}
+
+.hand3d-angles {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  flex: 1;
+}
+
+.hand3d-angles h4 {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px;
+}
+
+.angle-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.angle-table td {
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.angle-table td:first-child {
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.angle-value {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.color-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hand3d-empty {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-style: italic;
+  margin: 20px 0;
+  text-align: center;
+}

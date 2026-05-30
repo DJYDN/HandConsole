@@ -1,0 +1,93 @@
+.data-table-wrapper {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-panel);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-panel);
+}
+
+.data-table-header th {
+  padding: 6px 8px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.data-table-header th.sticky-col {
+  position: sticky;
+  z-index: 4;
+  background: var(--bg-panel);
+}
+
+.data-table-header th:first-child,
+.data-table-header th:nth-child(2) {
+  text-align: center;
+}
+
+.data-table td {
+  padding: 3px 8px;
+  text-align: right;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.data-table td.sticky-col {
+  position: sticky;
+  z-index: 3;
+  background: color-mix(in srgb, var(--bg-panel) 94%, black);
+}
+
+.data-table td:first-child,
+.data-table td:nth-child(2) {
+  text-align: center;
+}
+
+.data-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.sticky-col-frame {
+  left: 0;
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.sticky-col-time {
+  left: 70px;
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.cell-id {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.cell-num {
+  color: var(--accent);
+}
+
+.cell-nan {
+  color: var(--danger);
+  font-weight: 600;
+}

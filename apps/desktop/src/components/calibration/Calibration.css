@@ -1,0 +1,490 @@
+/* ── Calibration Page ── */
+
+.cal-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cal-profiles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cal-profile-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-panel, #1b1f24);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.cal-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-profile-name {
+  font-weight: 600;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-profile-meta {
+  font-size: 12px;
+  color: var(--text-secondary, #8892a0);
+}
+
+.cal-profile-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.cal-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-secondary, #8892a0);
+}
+
+/* ── Wizard ── */
+
+.cal-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background: var(--bg-panel, #1b1f24);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+/* Step indicator bar */
+
+.cal-steps {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.4;
+  transition: opacity 0.15s;
+  min-width: 48px;
+}
+
+.cal-step-indicator.active {
+  opacity: 1;
+}
+
+.cal-step-indicator.done {
+  opacity: 0.6;
+}
+
+.cal-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary, #8892a0);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cal-step-indicator.active .cal-step-badge {
+  background: var(--accent, #3ba4ff);
+  color: #fff;
+  border-color: var(--accent, #3ba4ff);
+}
+
+.cal-step-indicator.done .cal-step-badge {
+  background: var(--success, #42c97a);
+  color: #fff;
+  border-color: var(--success, #42c97a);
+}
+
+.cal-step-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary, #8892a0);
+}
+
+/* Step body */
+
+.cal-step-body {
+  min-height: 260px;
+}
+
+.cal-step-body h3 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-step-desc {
+  font-size: 13px;
+  color: var(--text-secondary, #8892a0);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Hand selection */
+
+.cal-hand-select {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cal-hand-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 32px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.cal-hand-option:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.cal-hand-option.active {
+  border-color: var(--accent, #3ba4ff);
+  background: rgba(59, 164, 255, 0.08);
+}
+
+.cal-hand-option input {
+  display: none;
+}
+
+.cal-hand-icon {
+  font-size: 32px;
+}
+
+/* Sensor bar preview */
+
+.cal-sensor-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cal-sensor-label {
+  font-size: 12px;
+  color: var(--text-secondary, #8892a0);
+}
+
+.cal-sensor-bars {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.cal-sensor-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-sensor-bar-label {
+  font-size: 11px;
+  color: var(--text-secondary, #8892a0);
+}
+
+.cal-sensor-bar-track {
+  width: 20px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cal-sensor-bar-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent, #3ba4ff);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.1s;
+}
+
+.cal-sensor-bar-val {
+  font-size: 11px;
+  color: var(--text-secondary, #8892a0);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Capture controls */
+
+.cal-capture-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.cal-capture-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.cal-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cal-progress-fill {
+  height: 100%;
+  background: var(--accent, #3ba4ff);
+  border-radius: 3px;
+  transition: width 0.15s;
+}
+
+.cal-capture-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-checkmark {
+  color: var(--success, #42c97a);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Ratio adjustment grid */
+
+.cal-ratio-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal-ratio-header,
+.cal-ratio-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+}
+
+.cal-ratio-header {
+  font-size: 11px;
+  color: var(--text-secondary, #8892a0);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cal-ratio-row {
+  font-size: 13px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-ratio-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+
+.cal-ratio-col-finger {
+  font-weight: 600;
+}
+
+.cal-ratio-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-ratio-col input[type="range"] {
+  flex: 1;
+  max-width: 120px;
+  accent-color: var(--accent, #3ba4ff);
+}
+
+.cal-ratio-val {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+  color: var(--text-secondary, #8892a0);
+}
+
+/* IMU display */
+
+.cal-imu-display {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.cal-imu-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-imu-val {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, #3ba4ff);
+  min-width: 70px;
+}
+
+.cal-imu-corrected {
+  font-variant-numeric: tabular-nums;
+  color: var(--success, #42c97a);
+  font-size: 13px;
+}
+
+/* Preview summary */
+
+.cal-preview-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-preview-section h4 {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  color: var(--text-secondary, #8892a0);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cal-preview-section p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-preview-channels {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-preview-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-preview-tr {
+  display: grid;
+  grid-template-columns: 80px 80px 80px 80px;
+  gap: 8px;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: var(--text-primary, #e7edf3);
+}
+
+.cal-preview-tr-header {
+  font-size: 11px;
+  color: var(--text-secondary, #8892a0);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Save form */
+
+.cal-save-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.cal-save-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary, #8892a0);
+}
+
+.cal-save-input {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-primary, #e7edf3);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.cal-save-input:focus {
+  border-color: var(--accent, #3ba4ff);
+}
+
+.cal-save-error {
+  padding: 8px 12px;
+  background: rgba(255, 92, 92, 0.1);
+  border: 1px solid rgba(255, 92, 92, 0.3);
+  border-radius: 4px;
+  color: var(--danger, #ff5c5c);
+  font-size: 13px;
+}
+
+/* Step nav */
+
+.cal-step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cal-step-nav-right {
+  display: flex;
+  gap: 8px;
+}

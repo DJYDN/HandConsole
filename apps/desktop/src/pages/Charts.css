@@ -1,0 +1,55 @@
+.charts-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.charts-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.charts-grid-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.chart-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  /* overflow: visible — dividers render inside the grid, not as item children */
+}
+
+/* react-grid-layout theme overrides */
+.charts-grid-layout {
+  min-height: 100%;
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: var(--accent);
+  opacity: 0.15;
+  border-radius: 6px;
+}
+
+/* ── Chart dividers (invisible, cursor-only) ── */
+
+.chart-divider {
+  position: absolute;
+  z-index: 20;
+}
+
+.chart-divider-v {
+  cursor: col-resize;
+}
+
+.chart-divider-h {
+  cursor: row-resize;
+}

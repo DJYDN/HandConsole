@@ -1,0 +1,125 @@
+/* ---- Design Tokens (Dark Theme - Default) ---- */
+:root {
+  --bg-primary: #121417;
+  --bg-panel: #1B1F24;
+  --text-primary: #E7EDF3;
+  --text-secondary: #8B949E;
+  --accent: #3BA4FF;
+  --success: #42C97A;
+  --warning: #FFB020;
+  --danger: #FF5C5C;
+  --border: #30363D;
+
+  --font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+}
+
+/* ---- Font Size Variants ---- */
+[data-font-size="sm"] {
+  --font-size-sm: 11px;
+  --font-size-md: 13px;
+  --font-size-lg: 15px;
+}
+
+[data-font-size="lg"] {
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 18px;
+}
+
+/* ---- Light Theme ---- */
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-panel: #F6F8FA;
+  --text-primary: #1F2328;
+  --text-secondary: #656D76;
+  --accent: #0969DA;
+  --success: #1A7F37;
+  --warning: #9A6700;
+  --danger: #CF222E;
+  --border: #D0D7DE;
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.page {
+  height: 100%;
+}
+
+.page h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.page p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---- Smooth theme transition ---- */
+body,
+.card,
+.status-bar,
+.nav-rail,
+.logs-entry,
+button,
+input,
+select,
+textarea {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ---- Button base (used by SerialTab.css's .btn) ---- */
+.btn {
+  transition: all 0.15s ease !important;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
